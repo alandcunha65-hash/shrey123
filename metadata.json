@@ -1,0 +1,6 @@
+{
+  "name": "FuelVend",
+  "description": "Smart fuel vending management system with PWD QR access passes, live KPI analytics, and automated email alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

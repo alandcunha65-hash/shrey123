@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dome — Shave Log</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6edc1f11e6f49e60===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-amber': '#F59E0B',
+        'cool-mint': '#10B981',
+        'deep-slate': '#121417',
+        'primary': '#F59E0B',
+        'on-primary': '#2A1700',
+        'primary-container': '#472A00',
+        'on-primary-container': '#FFDDB8',
+        'secondary': '#10B981',
+        'on-secondary': '#002113',
+        'secondary-container': '#003824',
+        'on-secondary-container': '#BEFFDB',
+        'tertiary': '#00B7F9',
+        'on-tertiary': '#001E2D',
+        'surface': '#121417',
+        'surface-container-low': '#1A1C1F',
+        'surface-container': '#22252A',
+        'surface-container-high': '#2F3034',
+        'on-surface': '#E2E2E6',
+        'on-surface-variant': '#AAABAF',
+        'outline': '#5D5E62',
+        'outline-variant': '#2F3034',
+        'error': '#FF897D',
+        'on-error': '#410002',
+        'cat-finance': '#10B981',
+        'cat-links': '#00B7F9',
+        'cat-notes': '#F59E0B',
+        'cat-tasks': '#A78BFA',
+        'cat-credentials': '#FB7185',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen max-w-md mx-auto flex flex-col relative bg-surface">
+
+    <!-- Minimal Utility Header -->
+    <header class="sticky top-0 z-30 bg-surface/90 backdrop-blur-md border-b border-outline-variant/70 px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <h1 class="font-headline text-headline-md text-on-surface tracking-tight">Shave &amp; Blade Log</h1>
+      <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Interval: 2.3d</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-md pb-28 flex flex-col gap-gutter-lg">
+
+      <!-- Blade Wear Counter -->
+      <section aria-label="Blade wear counter">
+        <article class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant">Current Blade / Foil</span>
+            <span id="blade-flag" class="font-mono text-mono-sm text-primary tabular-nums">Shave 4 of 6</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+            <div id="blade-progress" class="h-full bg-primary rounded-full" style="width: 67%;"></div>
+          </div>
+          <p id="blade-note" class="font-body text-body-sm text-on-surface-variant">2 shaves remaining before swap is recommended to prevent irritation.</p>
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <button id="log-entry-btn" type="button" class="flex-1 bg-primary text-on-primary font-label text-label-sm py-gutter-sm min-h-10 rounded-full hover:bg-primary/90">Log Shave</button>
+            <button id="swap-blade-btn" type="button" class="px-gutter-md bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm py-gutter-sm min-h-10 rounded-full hover:border-primary/50">Swap Blade</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Tool Selector -->
+      <section aria-label="Tool selector" class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface-variant">Tool Used</span>
+        <div class="grid grid-cols-2 gap-gutter-xs">
+          <button type="button" data-tool="Cartridge Razor" class="tool-btn px-gutter-sm py-gutter-sm rounded-md bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-sm text-left">Cartridge Razor</button>
+          <button type="button" data-tool="DE Safety Razor" class="tool-btn px-gutter-sm py-gutter-sm rounded-md bg-primary text-on-primary border border-primary font-label text-label-sm text-left">DE Safety Razor</button>
+          <button type="button" data-tool="Rotary Head Shaver" class="tool-btn px-gutter-sm py-gutter-sm rounded-md bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-sm text-left">Rotary Head Shaver</button>
+          <button type="button" data-tool="Foil Shaver" class="tool-btn px-gutter-sm py-gutter-sm rounded-md bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-sm text-left">Foil Shaver</button>
+        </div>
+      </section>
+
+      <!-- Post-Shave Check-In Tags -->
+      <section aria-label="Post-shave check-in" class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface-variant">Post-Shave Check-In</span>
+        <div class="flex flex-wrap gap-gutter-xs">
+          <button type="button" data-tag="Clean" class="checkin-tag px-gutter-md py-gutter-xs rounded-full bg-secondary/20 text-secondary border border-secondary/40 font-label text-label-sm">Clean</button>
+          <button type="button" data-tag="Minor Nicks" class="checkin-tag px-gutter-md py-gutter-xs rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-sm">Minor Nicks</button>
+          <button type="button" data-tag="Razor Burn" class="checkin-tag px-gutter-md py-gutter-xs rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-sm">Razor Burn</button>
+          <button type="button" data-tag="Tight/Dry" class="checkin-tag px-gutter-md py-gutter-xs rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-sm">Tight/Dry</button>
+        </div>
+      </section>
+
+      <!-- Past Week Shave History -->
+      <section aria-label="Past week shave history" class="flex flex-col gap-gutter-xs">
+        <h2 class="font-headline text-title-md text-on-surface">Past Week</h2>
+        <div id="history-rows" class="flex flex-col gap-gutter-xs">
+          <div class="bg-surface-container-low border border-outline-variant rounded-lg px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-body text-body-md text-on-surface">DE Safety Razor</span>
+              <span class="font-label text-label-sm text-secondary">Clean</span>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 16</span>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded-lg px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-body text-body-md text-on-surface">Foil Shaver</span>
+              <span class="font-label text-label-sm text-on-surface-variant">Tight/Dry</span>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 14</span>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded-lg px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-body text-body-md text-on-surface">DE Safety Razor</span>
+              <span class="font-label text-label-sm text-secondary">Clean</span>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 11</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Minimal 4-Tab Bottom Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-surface-container-high/95 backdrop-blur-xl border-t border-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-4 gap-gutter-xs">
+      <a href="../dome-today/DomeToday.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">today</span>
+        <span class="font-label text-label-sm">Today</span>
+      </a>
+      <a href="#shave-log" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-primary">
+        <span class="material-symbols-outlined text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">content_cut</span>
+        <span class="font-label text-label-sm">Shave Log</span>
+      </a>
+      <a href="../dome-cabinet/DomeCabinet.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">inventory_2</span>
+        <span class="font-label text-label-sm">Cabinet</span>
+      </a>
+      <a href="../dome-fixes/DomeFixes.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">build</span>
+        <span class="font-label text-label-sm">Fixes</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      let shaves = 4;
+      const maxShaves = 6;
+      let selectedTool = 'DE Safety Razor';
+      let selectedTag = 'Clean';
+
+      document.querySelectorAll('.tool-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedTool = btn.dataset.tool;
+          document.querySelectorAll('.tool-btn').forEach(b => {
+            b.className = b === btn
+              ? 'tool-btn px-gutter-sm py-gutter-sm rounded-md bg-primary text-on-primary border border-primary font-label text-label-sm text-left'
+              : 'tool-btn px-gutter-sm py-gutter-sm rounded-md bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-sm text-left';
+          });
+        });
+      });
+
+      document.querySelectorAll('.checkin-tag').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedTag = btn.dataset.tag;
+          document.querySelectorAll('.checkin-tag').forEach(b => {
+            b.className = b === btn
+              ? 'checkin-tag px-gutter-md py-gutter-xs rounded-full bg-secondary/20 text-secondary border border-secondary/40 font-label text-label-sm'
+              : 'checkin-tag px-gutter-md py-gutter-xs rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-sm';
+          });
+        });
+      });
+
+      function updateBlade() {
+        document.getElementById('blade-flag').textContent = 'Shave ' + shaves + ' of ' + maxShaves;
+        document.getElementById('blade-progress').style.width = Math.min(100, Math.round((shaves / maxShaves) * 100)) + '%';
+        document.getElementById('blade-note').textContent = shaves >= maxShaves
+          ? 'Swap blade now — running past 6 shaves spikes razor burn risk.'
+          : (maxShaves - shaves) + ' shaves remaining before swap is recommended to prevent irritation.';
+      }
+
+      document.getElementById('log-entry-btn').addEventListener('click', () => {
+        shaves = Math.min(shaves + 1, maxShaves);
+        updateBlade();
+        const row = document.createElement('div');
+        row.className = 'bg-surface-container-low border border-outline-variant rounded-lg px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm';
+        row.innerHTML = `<div class="flex flex-col"><span class="font-body text-body-md text-on-surface">${selectedTool}</span><span class="font-label text-label-sm text-secondary">${selectedTag}</span></div><span class="font-mono text-mono-sm text-primary tabular-nums">Today</span>`;
+        document.getElementById('history-rows').prepend(row);
+      });
+
+      document.getElementById('swap-blade-btn').addEventListener('click', () => {
+        shaves = 0;
+        updateBlade();
+      });
+    })();
+  </script>
+
+
+</body></html>

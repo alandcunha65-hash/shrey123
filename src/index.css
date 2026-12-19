@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-amber-brand: #F59E0B;
+  --color-amber-brand-hover: #D97706;
+  --color-amber-brand-soft: #FEF3C7;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F8FAFC;
+    color: #0F172A;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #D97706;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* PWD-friendly high-contrast & large-text accessibility mode */
+.pwd-accessible {
+  font-size: 112.5%;
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+.pwd-accessible .surface-card {
+  border-color: #0F172A !important;
+  border-width: 2px !important;
+  background-color: #FFFFFF !important;
+}
+
+.pwd-accessible .muted-copy {
+  color: #1E293B !important;
+}
+
+.pwd-accessible button:not(.btn-amber),
+.pwd-accessible a {
+  min-height: 48px;
+}
+
+.pwd-accessible .btn-amber {
+  background-color: #000000 !important;
+  color: #FDE68A !important;
+  border: 2px solid #000000 !important;
+  min-height: 48px;
+}
+
+/* Clean printable QR pass layout */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #fuelvend-printable-pass,
+  #fuelvend-printable-pass * {
+    visibility: visible;
+  }
+
+  #fuelvend-printable-pass {
+    position: fixed;
+    left: 50%;
+    top: 40px;
+    transform: translateX(-50%);
+    width: 420px;
+    padding: 32px;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 2px solid #0F172A !important;
+    border-radius: 16px;
+    box-shadow: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
